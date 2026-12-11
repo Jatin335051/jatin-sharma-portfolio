@@ -9,7 +9,6 @@ A responsive personal portfolio built with **React + Vite + Tailwind CSS**.
 - Technical skills
 - RapiPay Fintech experience
 - Projects
-- Education
 - Microsoft certifications
 - Contact section
 - Resume download
@@ -44,4 +43,4 @@ Most resume-driven content is stored in:
 
 `src/data/portfolioData.js`
 
-Update this file to change skills, projects, experience, links, education, or contact information.
+Update this file to change skills, projects, experience, links, or contact information.
