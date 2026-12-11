@@ -5,7 +5,7 @@ export const profile = {
   email: 'jatinsss111@gmail.com',
   phone: '+91 7378000110',
   summary:
-    'Computer Science graduate and software developer focused on full-stack web applications, internal business tools, secure REST APIs, and reliable backend systems. Experienced with Java, Spring Boot, React, TypeScript, PostgreSQL, JWT authentication, dashboard development, and API testing.',
+    'Software developer focused on full-stack web applications, internal business tools, secure REST APIs, and reliable backend systems. Experienced with Java, Spring Boot, React, TypeScript, PostgreSQL, JWT authentication, dashboard development, and API testing.',
   linkedin: 'https://www.linkedin.com/in/jatinsharma122004',
   github: 'https://github.com/Jatin335051',
   leetcode: 'https://leetcode.com/u/Jatin-Sharma',
@@ -60,8 +60,8 @@ export const experience = [
 export const projects = [
   {
     name: 'Hire a Pestie',
-    image: '/projects/hireapestie-full.jpg',
-    thumb: '/projects/hireapestie.jpg',
+    image: '/projects/hireapestie.jpg',
+    video: '/projects/hireapestie.mp4',
     short: 'Residential and commercial pest control across Melbourne, Geelong, Bendigo and Ballarat, with a quote-in-minutes flow.',
     tags: ['Website'],
     category: 'Client Website',
@@ -75,8 +75,8 @@ export const projects = [
   },
   {
     name: 'TurfCleanPros',
-    image: '/projects/turfcleanpros-full.jpg',
-    thumb: '/projects/turfcleanpros.jpg',
+    image: '/projects/turfcleanpros.jpg',
+    video: '/projects/turfcleanpros.mp4',
     short: 'Mobile synthetic turf cleaning for homes and commercial sites across Melbourne, with listed prices and suburb pages.',
     tags: ['Website'],
     category: 'Client Website',
@@ -90,8 +90,8 @@ export const projects = [
   },
   {
     name: 'RS Concrete Creations & Landscaping',
-    image: '/projects/rsconcreting-full.jpg',
-    thumb: '/projects/rsconcreting.jpg',
+    image: '/projects/rsconcreting.jpg',
+    video: '/projects/rsconcreting.mp4',
     short: 'Showcase site for a Melbourne concreting and landscaping business: driveways, retaining walls, steps, fencing and excavation.',
     tags: ['Website'],
     category: 'Client Website',
@@ -105,8 +105,8 @@ export const projects = [
   },
   {
     name: 'SK Energy',
-    image: '/projects/skenergy-full.jpg',
-    thumb: '/projects/skenergy.jpg',
+    image: '/projects/skenergy.jpg',
+    video: '/projects/skenergy.mp4',
     short: 'Site for a Victorian Energy Upgrades provider covering solar, batteries, heat pumps, smart air conditioning and LED lighting.',
     tags: ['Website'],
     category: 'Client Website',
@@ -120,8 +120,8 @@ export const projects = [
   },
   {
     name: 'Cleanexo',
-    image: '/projects/cleanexo-full.jpg',
-    thumb: '/projects/cleanexo.jpg',
+    image: '/projects/cleanexo.jpg',
+    video: '/projects/cleanexo.mp4',
     short: 'Marketing site for a professional house cleaning service, built around a free-quote flow and service and location pages.',
     tags: ['Website'],
     category: 'Client Website',
@@ -135,8 +135,8 @@ export const projects = [
   },
   {
     name: 'Nailora',
-    image: '/projects/nailora-full.jpg',
-    thumb: '/projects/nailora.jpg',
+    image: '/projects/nailora.jpg',
+    video: '/projects/nailora.mp4',
     short: 'Website for a nail and henna studio in Truganina, with online booking, price list, designs gallery and an AI chat assistant.',
     tags: ['Website'],
     category: 'Client Website',
@@ -150,8 +150,8 @@ export const projects = [
   },
   {
     name: 'Avine Group',
-    image: '/projects/avinegroup-full.jpg',
-    thumb: '/projects/avinegroup.jpg',
+    image: '/projects/avinegroup.jpg',
+    video: '/projects/avinegroup.mp4',
     short: 'Website for a Geelong painting and decorating company, with a 30-second quote flow, project portfolio and reviews.',
     tags: ['Website'],
     category: 'Client Website',
@@ -165,8 +165,8 @@ export const projects = [
   },
   {
     name: 'A1 Custom Homes',
-    image: '/projects/a1customhomes-full.jpg',
-    thumb: '/projects/a1customhomes.jpg',
+    image: '/projects/a1customhomes.jpg',
+    video: '/projects/a1customhomes.mp4',
     short: 'Website for a Melbourne custom home builder: new homes, rebuilds, townhouses, renovations and extensions.',
     tags: ['Website'],
     category: 'Client Website',
@@ -187,34 +187,6 @@ export const typedRoles = [
   'clean dashboards',
 ]
 
-export const stats = [
-  { value: 3, suffix: '', label: 'Projects shipped' },
-  { value: 4, suffix: '', label: 'Microsoft certifications' },
-  { value: 10, suffix: '+', label: 'Technologies used' },
-  { value: 2026, suffix: '', label: 'B.Tech graduate' },
-]
-
-export const education = [
-  {
-    school: 'JECRC University',
-    degree: 'Bachelor of Technology in Computer Science',
-    period: 'Aug. 2022 – June 2026',
-    location: 'Jaipur, Rajasthan',
-  },
-  {
-    school: 'Vivekanand Memorial Public School',
-    degree: 'Higher Secondary Education',
-    period: '2022',
-    location: 'Raisinghnagar, Rajasthan',
-  },
-  {
-    school: 'Kendriya Vidyalaya (B.S.F)',
-    degree: 'Senior Secondary Education',
-    period: '2020',
-    location: 'Raisinghnagar, Rajasthan',
-  },
-]
-
 export const certifications = [
   'Microsoft Certified: Azure AI Fundamentals (AI-900)',
   'Microsoft Certified: Azure Data Fundamentals (DP-900)',
@@ -232,61 +204,6 @@ export const strengths = [
   'Leadership',
   'Communication',
   'Team Collaboration',
-]
-
-export const journey = [
-  {
-    year: '2020',
-    title: 'Senior Secondary',
-    sub: 'Kendriya Vidyalaya (B.S.F), Raisinghnagar',
-    details: [
-      'Completed Senior Secondary Education at Kendriya Vidyalaya (B.S.F), Raisinghnagar, Rajasthan.',
-      'The starting point of my path into computer science.',
-    ],
-    tags: ['Rajasthan', '2020'],
-  },
-  {
-    year: '2022',
-    title: 'Higher Secondary · B.Tech begins',
-    sub: 'Finished school and started at JECRC University, Jaipur.',
-    details: [
-      'Completed Higher Secondary at Vivekanand Memorial Public School, Raisinghnagar.',
-      'Started B.Tech in Computer Science at JECRC University, Jaipur (Aug 2022).',
-      'Core subjects: Data Structures & Algorithms, DBMS, OOP and SDLC.',
-    ],
-    tags: ['B.Tech CSE', 'JECRC University', 'DSA'],
-  },
-  {
-    year: 'Feb 2026 – Present',
-    title: 'Software Developer at RapiPay Fintech',
-    sub: 'Building a Jira-like Time Management System.',
-    details: [
-      'Designed an internal Time & Task Management System as a cost-efficient alternative to paid tools.',
-      'Built REST APIs in Java and Spring Boot for projects, tasks, employees and roles.',
-      'Built the React + TypeScript frontend: dashboards, project mapping and task creation.',
-      'Added JWT auth, role-based access, PostgreSQL and Flyway migrations; tested APIs in Postman.',
-    ],
-    tags: ['Java', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL'],
-  },
-  {
-    year: 'Jun 2026',
-    title: 'B.Tech in Computer Science',
-    sub: 'Graduated from JECRC University, Jaipur.',
-    details: [
-      'Finished B.Tech in Computer Science (Aug 2022 – Jun 2026).',
-      'Earned four Microsoft certifications: AI-900, DP-900, AZ-900 and MB-920.',
-      'Now looking for entry-level Software Development, Backend, Full-Stack and QA Automation roles.',
-    ],
-    tags: ['AI-900', 'DP-900', 'AZ-900', 'MB-920'],
-  },
-]
-
-export const quickFacts = [
-  ['Based in', 'Jaipur, Rajasthan, India'],
-  ['Currently', 'Software Developer at RapiPay Fintech'],
-  ['Education', 'B.Tech CSE, JECRC University (2026)'],
-  ['Open to', 'Software Development · Backend · Full-Stack · QA Automation'],
-  ['Core stack', 'Java, Spring Boot, React, TypeScript, PostgreSQL'],
 ]
 
 export const skillGroups = [

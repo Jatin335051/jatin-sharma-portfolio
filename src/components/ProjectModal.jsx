@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import PreviewVideo from './PreviewVideo'
 
 export default function ProjectModal({ project, index, onClose }) {
   useEffect(() => {
@@ -37,8 +38,10 @@ export default function ProjectModal({ project, index, onClose }) {
           ))}
         </dl>
 
-        {project.image && (
-          <div className="shot"><img src={project.image} alt={`${project.name} homepage, scrolling preview`} onLoad={(e) => e.currentTarget.style.setProperty('--dur', `${Math.round((e.currentTarget.naturalHeight / e.currentTarget.naturalWidth) * 9)}s`)} /></div>
+        {project.video && (
+          <div className="shot">
+            <PreviewVideo src={project.video} poster={project.image} label={`${project.name} website recording`} controls />
+          </div>
         )}
 
         <p className="project__desc" style={{ maxWidth: 'none' }}>{project.description}</p>

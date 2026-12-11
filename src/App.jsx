@@ -1,21 +1,16 @@
 import { useCallback, useEffect, useState } from 'react'
 import Nav from './components/Nav'
 import InView from './components/InView'
+import PreviewVideo from './components/PreviewVideo'
 import ProjectModal from './components/ProjectModal'
 import {
   certifications,
-  education,
   experience,
   profile,
   projects,
   skillGroups,
+  strengths,
 } from './data/portfolioData'
-
-// scroll speed proportional to how tall the captured page is
-const panSpeed = (e) => {
-  const im = e.currentTarget
-  im.style.setProperty('--dur', `${Math.round((im.naturalHeight / im.naturalWidth) * 9)}s`)
-}
 
 const pad2 = (n) => String(n).padStart(2, '0')
 
@@ -49,7 +44,7 @@ function Hero() {
             {projects.filter((p) => p.image).slice(0, 4).map((p) => (
               <li key={p.name}>
                 <a href="#work" aria-label={`${p.name} — see selected work`}>
-                  <img src={p.thumb || p.image} alt="" loading="lazy" />
+                  <img src={p.image} alt="" loading="lazy" />
                   <span className="mono">{p.name}</span>
                 </a>
               </li>
@@ -114,8 +109,8 @@ function Work({ onOpen }) {
         <InView key={p.name} as="article" className={`project ${i % 2 ? 'is-flip' : ''}`}>
           <div className="project__shot up">
             <button type="button" className="shot" onClick={() => onOpen(i)} aria-label={`Open ${p.name}`}>
-              {p.image ? (
-                <img src={p.image} alt={`${p.name} homepage, scrolling preview`} loading="lazy" onLoad={panSpeed} />
+              {p.video ? (
+                <PreviewVideo src={p.video} poster={p.image} label={`${p.name} website recording`} />
               ) : (
                 <div className="ph mono">
                   <span>Screenshot placeholder</span>
@@ -145,7 +140,21 @@ function Work({ onOpen }) {
   )
 }
 
+const services = [
+  ['Backend & APIs', 'REST APIs in Java and Spring Boot, with JWT authentication, role-based access and PostgreSQL behind them.', ['Java', 'Spring Boot', 'PostgreSQL', 'Flyway']],
+  ['Web interfaces', 'Dashboards and day-to-day screens in React and TypeScript for creating, prioritising and tracking work.', ['React', 'TypeScript', 'Vite', 'Tailwind CSS']],
+  ['Business websites', 'Recent websites for service businesses, with quote flows, online booking, project galleries and suburb pages.', ['Quote flows', 'Booking', 'Galleries']],
+]
+
+// the six areas of the RapiPay work, in the same order as experience[0].bullets
+const areas = ['The product', 'REST APIs', 'Frontend', 'Security', 'Data', 'Analytics & testing']
+
 function About() {
+  const numbers = [
+    [pad2(projects.length), 'Live websites in my recent work'],
+    [pad2(certifications.length), 'Microsoft certifications'],
+    [pad2(experience[0].bullets.length), 'Areas of work on the RapiPay system'],
+  ]
   return (
     <section id="about" className="section" aria-labelledby="about-title">
       <InView className="about">
@@ -155,61 +164,91 @@ function About() {
         </h2>
         <div className="about__body up" style={{ '--i': 3 }}>
           <p className="about__lead">
-            I am Jatin Sharma, a software developer based in Jaipur, India. I work with Java, Spring Boot and React to build full-stack web applications, secure APIs and internal business tools. I studied Computer Science at JECRC University and currently work at RapiPay Fintech.
+            I am Jatin Sharma, a software developer based in Jaipur, India. I work with Java, Spring Boot and React to build full-stack web applications, secure APIs and internal business tools.
           </p>
-          <dl className="facts">
-            <div><dt className="mono">Based in</dt><dd>Jaipur, Rajasthan</dd></div>
-            <div><dt className="mono">Studied</dt><dd>B.Tech CSE, JECRC University</dd></div>
-            <div><dt className="mono">Currently</dt><dd>RapiPay Fintech</dd></div>
-          </dl>
+          <p className="about__more">
+            At RapiPay Fintech I designed and developed a Jira-like time and task management system, from the database to the dashboards. My recent work also includes websites for businesses in pest control, energy upgrades, home building, cleaning, painting and more.
+          </p>
+          <a className="xl" href="#contact">Work with me <span className="arr" aria-hidden="true">↗</span></a>
         </div>
+      </InView>
+
+      <InView as="dl" className="numbers">
+        {numbers.map(([n, label], i) => (
+          <div key={label} className="number up" style={{ '--i': i }}>
+            <dt className="mono">{label}</dt>
+            <dd className="display">{n}</dd>
+          </div>
+        ))}
+      </InView>
+
+      <InView className="services">
+        <p className="mono muted services__label">What I do</p>
+        {services.map(([title, text, tags], i) => (
+          <div key={title} className="service up" style={{ '--i': i }}>
+            <span className="mono">{pad2(i + 1)}</span>
+            <h3>{title}</h3>
+            <p>{text}</p>
+            <ul className="chips">
+              {tags.map((t) => <li key={t} className="chip mono">{t}</li>)}
+            </ul>
+          </div>
+        ))}
+      </InView>
+
+      <InView className="strengths up">
+        <p className="mono muted">Strengths</p>
+        <ul>
+          {strengths.map((s) => <li key={s}>{s}</li>)}
+        </ul>
       </InView>
     </section>
   )
 }
 
 function Experience() {
+  const job = experience[0]
   return (
-    <section id="experience" className="section" aria-labelledby="exp-title">
+    <section id="experience" className="xp" aria-labelledby="exp-title">
       <InView className="section__head">
         <h2 id="exp-title" className="display section__title">
           <span className="line"><span style={{ '--i': 0 }}>Experience</span></span>
-          <span className="line"><span style={{ '--i': 1 }}>&amp; Education</span></span>
         </h2>
+        <p className="pill mono up"><i aria-hidden="true" /> Currently working</p>
       </InView>
 
-      <InView className="rows">
-        {experience.map((e) => (
-          <div key={e.company} className="row up">
-            <p className="mono row__date">{e.period}</p>
-            <h3 className="row__org">{e.company}</h3>
-            <div className="row__desc">
-              <p className="row__role">{e.role}</p>
-              <ul className="row__list">
-                {e.bullets.map((b) => <li key={b}>{b}</li>)}
-              </ul>
-            </div>
-          </div>
+      <InView className="job up">
+        <p className="mono job__date">{job.period}</p>
+        <h3 className="display job__org">{job.company}</h3>
+        <p className="job__role">{job.role}</p>
+        <ul className="chips">
+          {['Java', 'Spring Boot', 'React', 'TypeScript', 'PostgreSQL', 'JWT', 'Flyway', 'Postman'].map((t) => (
+            <li key={t} className="chip mono">{t}</li>
+          ))}
+        </ul>
+      </InView>
+
+      <InView as="ol" className="areas">
+        {job.bullets.map((b, i) => (
+          <li key={b} className="area up" style={{ '--i': i % 3 }}>
+            <span className="display area__no" aria-hidden="true">{pad2(i + 1)}</span>
+            <h4>{areas[i]}</h4>
+            <p>{b}</p>
+          </li>
         ))}
-        {education.map((e, i) => (
-          <div key={e.school} className="row up" style={{ '--i': i + 1 }}>
-            <p className="mono row__date">{e.period}</p>
-            <h3 className="row__org">{e.school}</h3>
-            <div className="row__desc">
-              <p className="row__role">{e.degree}</p>
-              <p className="muted" style={{ fontSize: '0.93rem', marginTop: '0.4rem' }}>{e.location}</p>
+      </InView>
+
+      <InView className="certs">
+        <p className="mono certs__label">Microsoft certifications</p>
+        {certifications.map((c, i) => {
+          const [, name, code] = c.match(/^Microsoft Certified: (.*) \(([A-Z]+-\d+)\)$/)
+          return (
+            <div key={code} className="cert up" style={{ '--i': i }}>
+              <span className="display">{code}</span>
+              <p>{name}</p>
             </div>
-          </div>
-        ))}
-        <div className="row up">
-          <p className="mono row__date">Certifications</p>
-          <h3 className="row__org">Microsoft</h3>
-          <div className="row__desc">
-            <ul className="row__list" style={{ marginTop: 0 }}>
-              {certifications.map((c) => <li key={c}>{c.replace('Microsoft Certified: ', '')}</li>)}
-            </ul>
-          </div>
-        </div>
+          )
+        })}
       </InView>
     </section>
   )
